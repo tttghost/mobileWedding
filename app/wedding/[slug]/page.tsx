@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { trpc } from "@/lib/trpc";
 import { format, differenceInDays } from "date-fns";
-import { koKR } from "date-fns/locale";
+import { ko } from "date-fns/locale";
 
 export default function WeddingPage() {
   const params = useParams();
@@ -31,7 +31,7 @@ export default function WeddingPage() {
 
   const dDay = differenceInDays(new Date(wedding.weddingDate), new Date());
   const formattedDate = format(new Date(wedding.weddingDate), "yyyy년 M월 d일 EEEE", {
-    locale: koKR,
+    locale: ko,
   });
 
   return (
