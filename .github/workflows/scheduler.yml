@@ -1,0 +1,18 @@
+name: Every 10 Minutes Scheduler
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  scheduler:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cron Job
+        run: |
+          curl -X POST https://wedding.tttghost.space/api/cron \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -d '{"timestamp": "'$(date -u +%Y-%m-%dT%H:%M:%SZ)'"}' \
+            || echo "Cron job request failed"
